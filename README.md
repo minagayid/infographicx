@@ -1,5 +1,7 @@
 # InfographicX
 
+[Get started](#quick-start) · [Explore visualization engines](#core-engines) · [Read the API guide](#api-documentation)
+
 **AI Knowledge Visualization Platform**
 
 Transform any input — PDFs, code repos, websites, videos, research papers — into interactive visual knowledge systems.
