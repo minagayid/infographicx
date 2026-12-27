@@ -6,6 +6,10 @@ InfographicX explores ways to turn documents, code and web content into interact
 
 ![InfographicX](https://img.shields.io/badge/status-active-brightgreen) ![Python](https://img.shields.io/badge/python-3.11+-blue) ![TypeScript](https://img.shields.io/badge/typescript-5.x-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
+![InfographicX atlas with geographic filters, sample pins and a Manhattan detail panel](docs/previews/overview.jpg)
+
+*The atlas opens on Manhattan. Select a region or another pin to inspect its source. Map entries and headline totals are demonstration data.*
+
 ## Check the API before importing content
 
 ```mermaid
