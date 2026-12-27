@@ -2,11 +2,21 @@
 
 [Get started](#quick-start) · [Explore visualization engines](#core-engines) · [Read the API guide](#api-documentation)
 
-**AI Knowledge Visualization Platform**
-
-Transform any input — PDFs, code repos, websites, videos, research papers — into interactive visual knowledge systems.
+InfographicX explores ways to turn documents, code and web content into interactive diagrams.
 
 ![InfographicX](https://img.shields.io/badge/status-active-brightgreen) ![Python](https://img.shields.io/badge/python-3.11+-blue) ![TypeScript](https://img.shields.io/badge/typescript-5.x-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+
+## Check the API before importing content
+
+```mermaid
+flowchart LR
+    A["Source text"] --> B["Entities"] --> C["Mind map"]
+    B --> D["Knowledge graph"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Start the backend below and open [the health endpoint](http://127.0.0.1:8000/health). Look for `healthy`, then open [the API explorer](http://127.0.0.1:8000/docs). For a visualization test, try “Mina maintains a library. The library contains maps.” Check which of those relationships the view preserves.
 
 ## Overview
 
