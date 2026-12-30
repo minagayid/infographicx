@@ -6,7 +6,6 @@ build-backend = "hatchling.build"
 name = "infographicx"
 version = "0.1.0"
 description = "AI Knowledge Visualization Platform — transform any input into interactive visual knowledge systems"
-readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [
@@ -88,3 +87,6 @@ python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
