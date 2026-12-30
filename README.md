@@ -4,7 +4,7 @@
 
 InfographicX explores ways to turn documents, code and web content into interactive diagrams.
 
-![InfographicX](https://img.shields.io/badge/status-active-brightgreen) ![Python](https://img.shields.io/badge/python-3.11+-blue) ![TypeScript](https://img.shields.io/badge/typescript-5.x-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+![InfographicX](https://img.shields.io/badge/status-active-brightgreen) ![Python](https://img.shields.io/badge/python-3.11+-blue) ![TypeScript](https://img.shields.io/badge/typescript-7.x-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 ![InfographicX atlas with geographic filters, sample pins and a Manhattan detail panel](docs/previews/overview.jpg)
 
@@ -101,22 +101,23 @@ users can inspect the per-file license and attribution requirements before reuse
 ### Prerequisites
 
 - Python 3.11+
-- Node.js 18+
-- Docker & Docker Compose
+- Node.js 20.19+ within 20.x, or 22.12+ (required by the locked Vite version)
+- PostgreSQL for local backend startup
 - Redis (for Celery task queue)
 
-### Using Docker
+### Get the source
 
 ```bash
 git clone https://github.com/minagayid/infographicx.git
 cd infographicx
-cp .env.example .env
-docker compose up --build
+grep '^DATABASE_URL=' .env.example > backend/.env
 ```
 
 ### Local Development
 
-**Backend:**
+Use separate terminals starting at the repository root. Check `DATABASE_URL` in `backend/.env` against a disposable local PostgreSQL database. Development startup can create tables.
+
+**Backend**
 
 ```bash
 cd backend
@@ -126,24 +127,21 @@ pip install -e ".[dev]"
 uvicorn app.main:app --reload --port 8000
 ```
 
-**Frontend:**
+**Frontend**
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-### Running Tests
+### Verify the backend and frontend
+
+Run from the repository root after setup. The frontend check compiles TypeScript and builds with Vite.
 
 ```bash
-# Backend
-cd backend
-pytest --cov=app --cov-report=term-missing
-
-# Frontend
-cd frontend
-npm run test
+(cd backend && .venv/bin/python -m pytest --cov=app --cov-report=term-missing)
+(cd frontend && npm run build)
 ```
 
 ## API Documentation
@@ -154,40 +152,9 @@ Once the backend is running, visit:
 
 ## Project Structure
 
-```
-infographicx/
-├── backend/
-│   ├── app/
-│   │   ├── main.py              # FastAPI application entry
-│   │   ├── core/                # Config, security, dependencies
-│   │   ├── api/v1/              # REST API routes
-│   │   ├── engines/             # Core processing engines
-│   │   ├── agents/              # AI agent ecosystem
-│   │   ├── models/              # SQLAlchemy models
-│   │   ├── schemas/             # Pydantic schemas
-│   │   ├── services/            # Business logic services
-│   │   ├── db/                  # Database session & migrations
-│   │   └── utils/               # Shared utilities
-│   ├── tests/                   # Test suite
-│   ├── scripts/                 # Utility scripts
-│   ├── pyproject.toml           # Python project config
-│   └── Dockerfile
-├── frontend/
-│   ├── src/
-│   │   ├── components/          # React components
-│   │   ├── pages/               # Page components
-│   │   ├── stores/              # State management (Zustand)
-│   │   ├── hooks/               # Custom React hooks
-│   │   ├── services/            # API client services
-│   │   ├── types/               # TypeScript types
-│   │   └── styles/              # Global styles
-│   ├── package.json
-│   └── Dockerfile
-├── docker/
-│   └── docker-compose.yml
-├── .github/workflows/           # CI/CD pipelines
-└── README.md
-```
+- [API entry point](backend/app/main.py) registers routes and initializes the database.
+- [Backend configuration](backend/pyproject.toml) lists runtime and test dependencies.
+- [Frontend scripts](frontend/package.json) define development, build and preview commands.
 
 ## Environment Variables
 
